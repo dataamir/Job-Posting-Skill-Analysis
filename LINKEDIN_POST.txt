@@ -1,0 +1,26 @@
+🔎 I built a job-market scraper that tells you which skills are actually in demand, and it checks robots.txt first.
+
+Most scraping tutorials skip the part where you ask "am I even allowed to do this?" So I made that step #1.
+
+Pipeline:
+1️⃣ Read robots.txt and skip anything disallowed (plus a polite crawl delay)
+2️⃣ Scrape job title, company, location, posted date and skills
+3️⃣ Clean the mess with Pandas: "py", "Python3" and "Python" become one skill, "3 days ago" becomes a real date, duplicates get dropped
+4️⃣ Rank the most in-demand roles and skills
+5️⃣ Bonus: a heatmap of skill demand by city 📍
+
+What I learned:
+• Text cleaning is where most of the time goes. Skill name normalisation alone changed the rankings.
+• Respecting robots.txt takes about 10 lines with urllib.robotparser. There's no excuse to skip it.
+• A city x skill crosstab plus a seaborn heatmap makes patterns obvious at a glance.
+
+Note: the demo runs on a synthetic job board I generated, so the numbers show the pipeline rather than real market data. Point it at a site that permits scraping and it works the same way.
+
+Tech: Python, Pandas, BeautifulSoup, Matplotlib, Seaborn
+
+Code + README on GitHub 👇
+https://github.com/<your-username>/job-posting-skill-analysis
+
+What skill would you want it to track first?
+
+#Python #Pandas #DataAnalytics #WebScraping #DataScience #OpenSource #Portfolio
